@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PayBridge – Cross-Border Payment Infrastructure Platform
+
+A clean, modern fintech web application UI built with Next.js (App Router), TypeScript, and Tailwind CSS.
+
+## Features
+
+- **Authentication**: Login (magic link) & Signup
+- **Dashboard**: Recent transactions, status badges
+- **Payment Flow**: USD input, country select, local currency conversion, submit payment
+- **Payment Confirmation**: Success state, transaction reference, processing message
+- **Transaction History**: List of transactions, status, amounts
+- **Minimal, trustworthy, professional UI**
+- **Mock API integration** (no backend logic)
+
+## Tech Stack
+
+- Next.js (App Router)
+- TypeScript
+- Tailwind CSS
 
 ## Getting Started
 
-First, run the development server:
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Run the development server:
+   ```bash
+   npm run dev
+   ```
+3. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Project Structure
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- `src/app/` – App Router pages
+- `src/features/` – Feature modules (auth, dashboard, payment, transactions)
+- `src/components/` – Reusable UI components
+- `src/lib/` – API integration (mocked)
+- `src/types/` – TypeScript types
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## API Awareness
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **POST `/api/initiate-payment`**: Initiate payment, returns local amount & transactionId
+- **GET `/api/transactions`**: List of transactions
 
-## Learn More
+## UX Principles
 
-To learn more about Next.js, take a look at the following resources:
+- Stripe-level simplicity
+- Loading & error states
+- Clear, trustworthy messaging
+- Card-based layouts
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+_This project is frontend-only. Backend endpoints are mocked for demo purposes._
